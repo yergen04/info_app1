@@ -1,0 +1,154 @@
+{
+  "lab_projects": "Projects",
+  "login": "Login",
+  "project_files": "Project Files",
+  "report_files": "Report Files",
+  "created": "Created",
+  "save": "Save",
+  "select_file": "Select File",
+  "file_selected": "File Selected",
+  "report": "Report",
+  "project_file": "Project File",
+  "admin": "Admin",
+  "admin_panel": "Admin Panel",
+  "logged_in_as": "Logged in as",
+  "project_title": "Project Title",
+  "project_title_placeholder": "Enter project title",
+  "project_description": "Description",
+  "description_placeholder": "Enter description",
+  "project_date": "Date (YYYY-MM-DD)",
+  "chem_toxicology_results": "Chemico-Toxicological Results",
+  "maps": "Maps",
+  "work_completion_act": "Work Acceptance Act",
+  "brief_info": "Brief information",
+  "report_file": "Report File",
+  "project_name": "Project Name",
+  "select_error": "Failed to select file",
+  "auth_required": "Authentication required",
+  "required_fields": "Please fill in all required fields",
+  "description_required": "Description and date are required for new projects",
+  "upload_error": "File upload failed",
+  "upload_file_success": "File uploaded successfully",
+  "upload_report_success": "Report file uploaded successfully",
+  "selected": "Selected",
+  "login_prompt": "Please log in to access the admin panel",
+  "description_new_only": "Description (for new projects only)",
+  "date_format": "Date (YYYY-MM-DD)",
+  "file_type": "Type of File",
+  "our_team": "Our Team",
+  "management": "Management",
+  "research": "Research",
+  "analysis": "Analysis",
+  "our_journey": "Our Journey",
+  "innovation_subtitle": "Leading Innovation in Hydrochemical Research",
+  "project_count": "{{count}} project",
+  "error_loading_projects": "Failed to load projects",
+  "no_title": "Untitled",
+  "no_date": "No date",
+  "title": "Hydrochemistry Lab",
+  "history": {
+    "title": "Our Journey",
+    "subtitle": "Leading Innovation in Hydrochemical Research",
+    "mainPublications": "Main publications",
+    "selectPubType": "Select publication type",
+    "selectedType": "Selected publication type",
+    "teamTitle": "Expedition work",
+    "allYears": "All",
+    "noPublications": "No publications found",
+    "pubTypes": {
+      "Атлас": "Atlas",
+      "Международные конференции": "International Conferences",
+      "В изданиях Республики Казахстан": "Publications of the Republic of Kazakhstan",
+      "KOKHBO": "KOKHBO",
+      "Монографии": "Monographs",
+      "В странах ближнего зарубежья": "In Near Abroad Countries",
+      "В странах дальнего зарубежья": "In Far Abroad Countries",
+      "Scopus": "Scopus"
+    },
+    "history": {
+      "coop": {
+        "title": "Lab Collaborations",
+        "selectCategory": "Select a category",
+        "international": "International",
+        "project": "Project-based",
+        "conservation": "Conservation",
+        "commercial": "Commercial"
+      }
+    },
+    "2012": {
+      "title": "Formation of the Hydrochemistry Unit",
+      "description": "In April 2012, a team of hydrochemists was established within the Water Resources Department, marking the beginning of our journey into water quality research.",
+      "achievements": [
+        "Formation of the specialist team"
+      ]
+    },
+    "2013": {
+      "title": "Opening of the Chemical-Analytical Hall",
+      "description": "In 2013, the chemical-analytical hall was equipped with modern instruments and reagents, enabling a broader range of analyses.",
+      "achievements": [
+        "Equipped with state-of-the-art instruments"
+      ]
+    },
+    "2014": {
+      "title": "Laboratory Registration",
+      "description": "On November 25, 2014, by order No.22-Ө, the Laboratory of Hydrochemistry and Ecotoxicology was officially registered and certified by the National Center for Expertise and Certification.",
+      "achievements": [
+        "Official accreditation and certification"
+      ]
+    },
+    "2018": {
+      "title": "ISO 17025 Accreditation",
+      "description": "In January 2018, the laboratory successfully obtained ISO 17025 accreditation and a license for chemical-toxicological analysis of environmental water, soil, and biological samples.",
+      "achievements": [
+        "License for toxicological research"
+      ]
+    },
+    "2022": {
+      "title": "Advanced Research Center",
+      "description": "Expansion of laboratory facilities with state-of-the-art equipment for advanced hydrochemical analysis.",
+      "achievements": [
+        "Expansion of laboratory infrastructure"
+      ]
+    },
+    "2023": {
+      "title": "Digital Transformation",
+      "description": "Implementation of an advanced LIMS system and automation of analytical processes.",
+      "achievements": [
+        "LIMS implementation",
+        "100+ research publications"
+      ]
+    },
+    "2024": {
+      "title": "Environmental Excellence Award",
+      "description": "Awarded for outstanding achievements in environmental research and sustainable laboratory practices.",
+      "achievements": [
+        "Environmental Excellence Award",
+        "Research partnership with UNESCO"
+      ]
+    }
+  },
+  "home": {
+    "fullTitle": "Laboratory of Hydrochemistry and Ecological Toxicology named after N.A.Amirgaliev",
+    "title": "Hydrochemistry Lab",
+    "subtitle": "Management System",
+    "quickActions": "Quick Actions",
+    "viewProjects": "View Projects",
+    "browseProjects": "Browse all laboratory projects",
+    "adminPanel": "Admin Panel",
+    "manageSettings": "Manage system settings",
+    "labHistory": "Lab History",
+    "pastExperiments": "View past experiments",
+    "team": "Team",
+    "labPersonnel": "Browse lab personnel",
+    "latestNews": "Latest News"
+  },
+  "roles": {
+    "lead_researcher": "Lead Researcher",
+    "chief_researcher": "Chief Researcher",
+    "senior_researcher": "Senior Researcher",
+    "junior_researcher": "Junior Researcher",
+    "technician": "Technician, 1st Category",
+    "it": "1st Category Technician, IT Specialist",
+    "researcher": "Researcher"
+  }
+}

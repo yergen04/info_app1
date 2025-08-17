@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "612021697583",
+    "project_id": "yergen",
+    "storage_bucket": "yergen.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612021697583:android:c05e1ae289e038d31b9ada",
+        "android_client_info": {
+          "package_name": "com.yergen.hydrochemistrylab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAENlgmsZfOc-MEmwMJOliL0MI1Ztv22-8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
