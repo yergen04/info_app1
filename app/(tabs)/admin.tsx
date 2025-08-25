@@ -1,5 +1,3 @@
-// admin.tsx
-
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, ScrollView, Pressable, ActivityIndicator, Alert } from 'react-native';
 import { useAuth } from '@/lib/auth';
@@ -8,6 +6,7 @@ import { Upload, Save } from 'lucide-react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import type { DocumentPickerAsset } from 'expo-document-picker';
 import i18n from '@/lib/i18n';
+import { Redirect } from 'expo-router';
 
 // Утилиты и константы остаются без изменений
 function sanitizeFileName(name: string): string {
@@ -71,7 +70,7 @@ async function uploadFileToGoogleDrive(file: File, accessToken: string): Promise
 }
 
 export default function AdminScreen() {
-  const { isAuthenticated, userEmail, googleAccessToken } = useAuth();
+  const { isAuthenticated, isAdmin, userEmail, googleAccessToken } = useAuth();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [date, setDate] = useState('');
@@ -81,6 +80,10 @@ export default function AdminScreen() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
+  if (!isAuthenticated || !isAdmin) {
+    return <Redirect href="/" />;
+  }
+
   async function handleFileSelect() {
     try {
       const result = await DocumentPicker.getDocumentAsync({
@@ -89,6 +92,8 @@ export default function AdminScreen() {
       });
       if (!result.canceled && result.assets.length > 0) {
         setSelectedFile(result.assets[0]);
+        setSuccess(null);
+        setError(null);
       }
     } catch (e) {
       setError(i18n.t('select_error'));
@@ -96,63 +101,78 @@ export default function AdminScreen() {
   }
 
   async function handleSubmit() {
+    console.log("Кнопка 'Сохранить' нажата, функция handleSubmit вызвана.");
+
     if (!isAuthenticated || !googleAccessToken) {
       Alert.alert('Ошибка', 'Для загрузки файлов необходимо войти через Google.');
       return;
     }
     if (!title || !selectedFile) {
+      console.log("Ошибка: не заполнены обязательные поля 'Название' или 'Файл'.");
       setError(i18n.t('required_fields'));
       return;
     }
+    
+    const { data: existingProject } = await supabase.from('projects').select('id').eq('title', title).single();
+    if (!existingProject && (!description || !date)) {
+        console.log("Ошибка: для нового проекта не заполнено описание или дата.");
+        setError(i18n.t('description_required'));
+        return;
+    }
+
+    console.log("Проверки пройдены, начинаю процесс загрузки...");
     setLoading(true);
     setError(null);
     setSuccess(null);
 
-    const column = COLUMN_MAP[fileType];
-
     try {
-      const { data: existing, error: fetchErr } = await supabase.from('projects').select('*').eq('title', title).single();
-      if (fetchErr && fetchErr.code !== 'PGRST116') throw fetchErr;
-
       const { uri, name, mimeType } = selectedFile;
-      const resp = await fetch(uri);
-      const blob = await resp.blob();
-      const fileObj = new File([blob], name, { type: mimeType });
-      const { url, originalName } = await uploadFileToGoogleDrive(fileObj, googleAccessToken);
+      const response = await fetch(uri);
+      const blob = await response.blob();
+      const fileForUpload = new File([blob], name, { type: mimeType });
+      const { url, originalName } = await uploadFileToGoogleDrive(fileForUpload, googleAccessToken);
+      
+      const fileData = { url, originalName };
+      const columnToUpdate = COLUMN_MAP[fileType];
 
-      if (existing) {
-        // ===== ИСПРАВЛЕНИЕ 1: Явно указываем тип 'any' для existing =====
-        const currentArr: Array<UploadedFile> = ((existing as any)[column] as any) ?? [];
-        const updatedArr = [...currentArr, { url, originalName }];
-        
-        // ===== ИСПРАВЛЕНИЕ 2: Указываем 'id' и приводим existing к 'any' =====
-        const { error: upErr } = await supabase.from('projects').update({ [column]: updatedArr }).eq('id', (existing as any).id);
-        if (upErr) throw upErr;
+      const { data: existingData, error: fetchError } = await supabase
+        .from('projects')
+        .select(columnToUpdate)
+        .eq('title', title)
+        .single();
 
-      } else {
-        if (!description || !date) {
-          setError(i18n.t('description_required'));
-          setLoading(false);
-          return;
-        }
-        const payload: Record<string, any> = { title, description, date, created_at: new Date().toISOString() };
-        FILE_TYPES.forEach(ft => { payload[COLUMN_MAP[ft]] = ft === fileType ? [{ url, originalName }] : []; });
-        const { error: insErr } = await supabase.from('projects').insert([payload]);
-        if (insErr) throw insErr;
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        throw fetchError;
       }
 
+      const currentFiles = (existingData as Record<string, any>)?.[columnToUpdate] || [];
+      const updatedFiles = [...currentFiles, fileData];
+
+      const { error: upsertError } = await supabase.from('projects').upsert(
+        {
+          title: title,
+          description: description,
+          date: date,
+          [columnToUpdate]: updatedFiles,
+        },
+        { onConflict: 'title' }
+      );
+      
+      if (upsertError) {
+        throw upsertError;
+      }
+      
+      console.log("Файл успешно загружен в Google Drive и ссылка сохранена в Supabase.");
       setSuccess(i18n.t('upload_file_success'));
       setSelectedFile(null);
-      if (!existing) { setTitle(''); setDescription(''); setDate(''); }
+
     } catch (err: any) {
+      console.error("!!! ПРОИЗОШЛА ОШИБКА ВНУТРИ БЛОКА TRY-CATCH !!!:", err);
       setError(err.message || i18n.t('upload_error'));
     } finally {
+      console.log("Процесс загрузки завершен, setLoading(false).");
       setLoading(false);
     }
-  }
-
-  if (!isAuthenticated) {
-    return <View style={styles.center}><Text style={styles.message}>{i18n.t('login_prompt')}</Text></View>;
   }
 
   return (

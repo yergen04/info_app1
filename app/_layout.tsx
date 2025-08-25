@@ -7,9 +7,8 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 export default function RootLayout() {
   useEffect(() => {
     GoogleSignin.configure({
-      scopes: ['https://www.googleapis.com/auth/drive.file'],
-      webClientId: '259715818533-3qua8gb9u9ckavaq2qpb1v26o0fu9l32.apps.googleusercontent.com', // <-- НЕ ЗАБУДЬТЕ ВСТАВИТЬ СВОИ ID
-      iosClientId: '259715818533-ari37iodqfnksmjfc4ogi9dmr5t1l27d.apps.googleusercontent.com',   // <-- НЕ ЗАБУДЬТЕ ВСТАВИТЬ СВОИ ID
+      webClientId: '585563484402-2anlnvve6qmerkhpq0qc0espjsj0v878.apps.googleusercontent.com', // <-- НЕ ЗАБУДЬТЕ ВСТАВИТЬ СВОИ ID
+      iosClientId: '585563484402-55o83fmjjpe95qdliq0f8qs0cmuqhipp.apps.googleusercontent.com',   // <-- НЕ ЗАБУДЬТЕ ВСТАВИТЬ СВОИ ID
     });
   }, []);
 
